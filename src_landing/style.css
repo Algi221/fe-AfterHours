@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   AfterHours — Tailwind v4 Design Tokens
+   Earth Tone Palette | Playfair Display + Inter
+   ========================================================== */
+
+@theme {
+  /* Core Colors — Earth Tones */
+  --color-coffee-bg:     #FDFBF7;
+  --color-coffee-dark:   #1E1611;
+  --color-coffee-muted:  #6B5E53;
+  --color-coffee-accent: #4A5343;
+  --color-coffee-card:   #F5F1E9;
+  --color-coffee-border: #E8E1D6;
+  --color-coffee-terra:  #C28C6A;
+
+  /* Font Families */
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Custom Animations */
+  --animate-fade-in-up: fade-in-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==========================================================
+   Global Resets & Base Styles
+   ========================================================== */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-coffee-bg);
+  color: var(--color-coffee-dark);
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================
+   Scroll-triggered reveal utility
+   ========================================================== */
+
+.reveal-element {
+  opacity: 0;
+  transform: translateY(16px) translateZ(0);
+  transition: opacity 1000ms cubic-bezier(0.25, 1, 0.5, 1),
+              transform 1000ms cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-element.is-visible {
+  opacity: 1;
+  transform: translateY(0) translateZ(0);
+}
